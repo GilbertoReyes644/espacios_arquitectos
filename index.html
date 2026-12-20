@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESPACIOS | Diseño y Construcción — Espacios Arquitectos Mendoza</title>
+  <meta name="description" content="Espacios Arquitectos Mendoza. Diseño arquitectónico, construcción y supervisión de obra en Tehuacán, Puebla, México." />
+
+  <!-- Tipografía: Sans-Serif geométrica pesada (Inter) + Monoespaciada técnica (IBM Plex Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS vía CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            limestone: '#F4F3EF',
+            concrete: '#EAEAE6',
+            charcoal: '#1C1E21',
+            slate: '#5A5F66'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-limestone: #F4F3EF;
+      --bg-concrete: #EAEAE6;
+      --ink-charcoal: #1C1E21;
+      --ink-slate: #5A5F66;
+      --line-hairline: rgba(28, 30, 33, 0.14);
+    }
+
+    html {
+      background-color: var(--bg-limestone);
+      color: var(--ink-charcoal);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      background-color: var(--bg-limestone);
+      overflow-x: clip;
+    }
+
+    ::selection {
+      background-color: #1C1E21;
+      color: #F4F3EF;
+    }
+
+    /* Tipografía monumental edge-to-edge calibrada al ancho exacto del contenedor sin desbordamiento */
+    .monumental-stage {
+      container-type: inline-size;
+      width: 100%;
+    }
+
+    .monumental-word {
+      font-size: 20.1cqw;
+      line-height: 0.86;
+      letter-spacing: -0.048em;
+      font-weight: 800;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .hero-photo-overlap {
+      margin-top: clamp(-118px, -6.4vw, -20px);
+    }
+
+    /* Iluminación de estudio: una sola fuente de luz superior-izquierda proyectando sombra limpia hacia abajo-derecha */
+    .studio-shadow {
+      box-shadow:
+        0 1px 2px rgba(28, 30, 33, 0.05),
+        14px 28px 54px -14px rgba(28, 30, 33, 0.18),
+        4px 10px 22px -6px rgba(28, 30, 33, 0.09);
+    }
+
+    /* Tratamiento fotográfico editorial sobrio */
+    .arch-photo {
+      filter: contrast(1.02) saturate(0.92);
+    }
+
+    /* Único movimiento permitido: micro-animación fluida de entrada en el Hero */
+    @keyframes heroSettle {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-entrance {
+      animation: heroSettle 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-entrance {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="font-sans bg-limestone text-charcoal antialiased">
+
+  <!-- =====================================================================
+       HEADER MINIMALISTA: Marca a la izquierda, ubicación/coordenadas a la derecha
+       ===================================================================== -->
+  <header id="inicio" class="w-full border-b border-charcoal/[0.12]">
+    <div class="w-full px-4 sm:px-8 lg:px-10 h-14 sm:h-16 flex items-center justify-between gap-4">
+      <a href="#inicio" class="inline-flex items-center gap-2.5 text-charcoal focus:outline-none">
+        <span class="font-extrabold tracking-[-0.04em] text-sm sm:text-[15px] uppercase">ESPACIOS</span>
+        <span class="text-charcoal/25 font-light select-none" aria-hidden="true">|</span>
+        <span class="text-xs sm:text-[13px] font-normal text-slate tracking-[-0.01em]">Diseño y Construcción</span>
+      </a>
+
+      <div class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-slate text-right leading-tight">
+        <span>TEHUACÁN, PUE.</span>
+        <span class="hidden md:inline"> · 18°27'41"N 97°23'34"W</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================================================================
+         HERO MONUMENTAL:
+         - Palabra "ESPACIOS" de lado a lado (edge-to-edge)
+         - Fotografía vertical superpuesta creando capas reales y sombra de estudio
+         - Metadatos técnicos discretos en las cuatro esquinas
+         =================================================================== -->
+    <section aria-label="Presentación del estudio" class="hero-entrance w-full pt-6 sm:pt-9 pb-20 sm:pb-28 lg:pb-36">
+
+      <!-- Esquinas superiores: Metadatos técnicos -->
+      <div class="px-4 sm:px-8 lg:px-10 flex items-start justify-between gap-4 mb-8 sm:mb-12 lg:mb-14 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-slate">
+        <div class="leading-relaxed">
+          <p class="text-charcoal font-medium">ESPACIOS ARQUITECTOS MENDOZA</p>
+          <p>PRÁCTICA ARQUITECTÓNICA</p>
+        </div>
+        <div class="text-right leading-relaxed">
+          <p>DISEÑO / CONSTRUCCIÓN / SUPERVISIÓN</p>
+          <p class="md:hidden">18°27'41"N 97°23'34"W</p>
+          <p class="hidden md:block">ALT. 1,640 M S.N.M. — MÉXICO</p>
+        </div>
+      </div>
+
+      <!-- Composición estructural: Título monumental edge-to-edge + Fotografía superpuesta en primer plano -->
+      <div class="relative w-full">
+
+        <!-- Plano 01 (Fondo estructural): Tipografía monumental de lado a lado (edge-to-edge) -->
+        <div class="monumental-stage relative z-0 w-full px-2 sm:px-4 lg:px-6">
+          <h1 id="monumental-title" class="monumental-word text-charcoal uppercase text-center w-full block">
+            ESPACIOS
+          </h1>
+        </div>
+
+        <!-- Plano 02 (Primer plano superpuesto): Fotografía vertical protagónica tapando parcialmente las letras -->
+        <div class="hero-photo-overlap relative z-10 mx-auto w-[72%] max-w-[320px] sm:w-[46%] sm:max-w-[400px] lg:w-[29vw] lg:max-w-[500px]">
+          <figure>
+            <div class="aspect-[4/5] w-full bg-concrete studio-shadow border border-charcoal/[0.08] overflow-hidden">
+              <!-- =========================================================
+                   FOTO DE INSTAGRAM — HERO PRINCIPAL:
+                   Reemplazar src con la fotografía vertical de la fachada principal
+                   de "Bosque de Agua 706" publicada en @espacios_arquitectos
+                   ========================================================= -->
+              <img
+                src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&w=1200&q=85"
+                alt="Volumetría residencial en concreto y muros blancos bajo luz natural — Bosque de Agua 706"
+                class="arch-photo w-full h-full object-cover object-center block"
+                fetchpriority="high"
+              />
+            </div>
+            <figcaption class="mt-3.5 flex items-baseline justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
+              <span>REF. BOSQUE DE AGUA 706</span>
+              <span>TEHUACÁN, PUE.</span>
+            </figcaption>
+          </figure>
+        </div>
+
+      </div>
+
+      <!-- Esquinas inferiores: Metadatos técnicos y teléfonos -->
+      <div class="px-4 sm:px-8 lg:px-10 mt-14 sm:mt-20 lg:mt-24">
+        <div class="pt-4 border-t border-charcoal/[0.12] flex flex-col sm:flex-row sm:items-end justify-between gap-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-slate">
+          <div class="leading-relaxed">
+            <p>UBICACIÓN BASE: TEHUACÁN, PUEBLA, MÉXICO</p>
+            <p>OBRA RESIDENCIAL Y COMERCIAL</p>
+          </div>
+          <div class="sm:text-right leading-relaxed">
+            <p>TEL. <a href="tel:+522381119058" class="text-charcoal hover:underline">238 111 9058</a> · <a href="tel:+522381025227" class="text-charcoal hover:underline">238 102 5227</a></p>
+            <p>IG. <a href="https://www.instagram.com/espacios_arquitectos/" target="_blank" rel="noopener noreferrer" class="hover:text-charcoal transition-colors">@ESPACIOS_ARQUITECTOS</a></p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================
+         MANIFIESTO CORTO (2-3 líneas técnicas con amplio espacio vacío)
+         =================================================================== -->
+    <section aria-label="Enfoque técnico" class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-24 sm:py-36 lg:py-48">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <div class="lg:col-span-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-slate pt-1.5">
+          00 / PRÁCTICA
+        </div>
+        <div class="lg:col-span-8">
+          <p class="text-xl sm:text-2xl lg:text-[27px] leading-[1.42] tracking-[-0.02em] font-normal text-charcoal max-w-[44ch]">
+            Despacho dedicado al proyecto ejecutivo, construcción y supervisión técnica de obra en Tehuacán, Puebla. Cada edificación responde a la topografía del sitio, precisión estructural y honestidad en el uso de los materiales.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ARCHIVO DE OBRA (Portafolio editorial asimétrico, NO grid simétrico)
+         =================================================================== -->
+    <section id="archivo" aria-labelledby="titulo-archivo" class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-10 pb-28 sm:pb-40 lg:pb-52">
+
+      <!-- Cabecera técnica de sección -->
+      <div class="border-t border-charcoal/[0.14] pt-4 mb-16 sm:mb-24 lg:mb-32 flex flex-wrap items-baseline justify-between gap-4">
+        <h2 id="titulo-archivo" class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-charcoal font-medium">
+          01 / ARCHIVO DE OBRA
+        </h2>
+        <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-slate">
+          REGISTRO CONSTRUCTIVO — SELECCIÓN
+        </span>
+      </div>
+
+      <!-- Secuencia editorial asimétrica sobre retícula de 12 columnas -->
+      <div class="space-y-24 sm:space-y-36 lg:space-y-48">
+
+        <!-- OBRA 01: BOSQUE DE AGUA 706 (Anclaje izquierdo amplio, columnas 1 a 8) -->
+        <article class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
+          <div class="lg:col-span-8">
+            <div class="aspect-[16/11] w-full bg-concrete border border-charcoal/[0.08] overflow-hidden">
+              <!-- =========================================================
+                   FOTO DE INSTAGRAM [01] — BOSQUE DE AGUA 706 (EXTERIOR):
+                   Reemplazar src con la fotografía exterior en pendiente de
+                   "Bosque de Agua 706" (@espacios_arquitectos): volúmenes en blanco,
+                   piedra natural, madera vertical y cancelería negra.
+                   ========================================================= -->
+              <img
+                src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=85"
+                alt="Bosque de Agua 706 — Residencia en pendiente con volúmenes blancos, madera vertical y cancelería negra"
+                class="arch-photo w-full h-full object-cover object-center block"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 border-t border-charcoal/[0.14] pt-3.5">
+            <p class="font-mono text-[10px] uppercase tracking-[0.08em] text-slate mb-2">
+              01 · RESIDENCIAL EN PENDIENTE
+            </p>
+            <h3 class="text-base sm:text-lg font-semibold tracking-[-0.02em] text-charcoal uppercase mb-2">
+              BOSQUE DE AGUA 706
+            </h3>
+            <p class="text-sm leading-relaxed text-slate max-w-[36ch]">
+              Volúmenes en blanco, piedra natural, madera vertical y cancelería negra.
+            </p>
+          </div>
+        </article>
+
+        <!-- OBRA 02: INTERIOR 706 (Desplazado a la derecha, formato vertical, columnas 7 a 12) -->
+        <article class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          <div class="w-[88%] ml-auto sm:w-[74%] lg:w-full lg:col-start-7 lg:col-span-6">
+            <div class="aspect-[3/4] w-full bg-concrete border border-charcoal/[0.08] overflow-hidden">
+              <!-- =========================================================
+                   FOTO DE INSTAGRAM [02] — INTERIOR 706 (ESCALERA):
+                   Reemplazar src con la fotografía vertical de la escalera de
+                   "Interior 706" (@espacios_arquitectos): concreto con recubrimiento
+                   cerámico claro, barandal en acero inoxidable e iluminación indirecta.
+                   ========================================================= -->
+              <img
+                src="https://images.unsplash.com/photo-1601993957728-1e56ab70c5a8?auto=format&fit=crop&w=1200&q=85"
+                alt="Interior 706 — Circulación vertical en concreto y recubrimiento claro con iluminación indirecta"
+                class="arch-photo w-full h-full object-cover object-center block"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="mt-4 border-t border-charcoal/[0.14] pt-3.5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+              <div>
+                <p class="font-mono text-[10px] uppercase tracking-[0.08em] text-slate mb-1.5">
+                  02 · CIRCULACIÓN VERTICAL
+                </p>
+                <h3 class="text-base sm:text-lg font-semibold tracking-[-0.02em] text-charcoal uppercase">
+                  INTERIOR 706
+                </h3>
+              </div>
+              <p class="text-sm leading-relaxed text-slate sm:max-w-[34ch] sm:text-right">
+                Escalera en concreto con recubrimiento cerámico claro, barandal en acero inoxidable e iluminación indirecta.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- OBRA 03: BAÑO 706 (Desfase interior izquierdo con margen abierto, columnas 2 a 6) -->
+        <article class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
+          <div class="w-[86%] mr-auto sm:w-[70%] lg:w-full lg:col-start-2 lg:col-span-5">
+            <div class="aspect-[4/5] w-full bg-concrete border border-charcoal/[0.08] overflow-hidden">
+              <!-- =========================================================
+                   FOTO DE INSTAGRAM [03] — BAÑO 706 (INTERIORES):
+                   Reemplazar src con la fotografía vertical de "Baño 706"
+                   (@espacios_arquitectos): cubierta volada en piedra, lavabo de
+                   sobreponer, espejo circular retroiluminado y cristal templado.
+                   ========================================================= -->
+              <img
+                src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1200&q=85"
+                alt="Baño 706 — Cubierta volada en piedra, lavabo de sobreponer, espejo circular retroiluminado y cristal templado"
+                class="arch-photo w-full h-full object-cover object-center block"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div class="lg:col-start-7 lg:col-span-4 border-t border-charcoal/[0.14] pt-3.5">
+            <p class="font-mono text-[10px] uppercase tracking-[0.08em] text-slate mb-2">
+              03 · INTERIORES
+            </p>
+            <h3 class="text-base sm:text-lg font-semibold tracking-[-0.02em] text-charcoal uppercase mb-2">
+              BAÑO 706
+            </h3>
+            <p class="text-sm leading-relaxed text-slate max-w-[36ch]">
+              Cubierta volada en piedra, lavabo de sobreponer, espejo circular retroiluminado y cancelería en cristal templado.
+            </p>
+          </div>
+        </article>
+
+        <!-- OBRA 04: ESPACIO COMERCIAL (Lámina horizontal desplazada a la derecha, columnas 5 a 12) -->
+        <article class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
+          <div class="order-2 lg:order-1 lg:col-start-1 lg:col-span-4 border-t border-charcoal/[0.14] pt-3.5">
+            <p class="font-mono text-[10px] uppercase tracking-[0.08em] text-slate mb-2">
+              04 · ARQUITECTURA DE HOSPITALIDAD
+            </p>
+            <h3 class="text-base sm:text-lg font-semibold tracking-[-0.02em] text-charcoal uppercase mb-2">
+              ESPACIO COMERCIAL
+            </h3>
+            <p class="text-sm leading-relaxed text-slate max-w-[36ch]">
+              Cubierta de palapa, barra retroiluminada e interiorismo contemporáneo.
+            </p>
+          </div>
+
+          <div class="order-1 lg:order-2 lg:col-start-5 lg:col-span-8">
+            <div class="aspect-[16/10] w-full bg-concrete border border-charcoal/[0.08] overflow-hidden">
+              <!-- =========================================================
+                   FOTO DE INSTAGRAM [04] — ESPACIO COMERCIAL (HOSPITALIDAD):
+                   Reemplazar src con la fotografía horizontal de "Espacio Comercial"
+                   (@espacios_arquitectos): cubierta de palapa, barra retroiluminada
+                   e interiorismo contemporáneo.
+                   ========================================================= -->
+              <img
+                src="https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=1600&q=85"
+                alt="Espacio Comercial — Barra retroiluminada e interiorismo contemporáneo de hospitalidad"
+                class="arch-photo w-full h-full object-cover object-center block"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ALCANCE DE TRABAJO (Lista editorial separada únicamente por líneas
+         horizontales de 1px, sin tarjetas ni íconos)
+         =================================================================== -->
+    <section id="alcance" aria-labelledby="titulo-alcance" class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-24 sm:py-36 lg:py-44">
+
+      <div class="mb-12 sm:mb-16 flex flex-wrap items-baseline justify-between gap-4">
+        <h2 id="titulo-alcance" class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-charcoal font-medium">
+          02 / ALCANCE DE TRABAJO
+        </h2>
+        <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-slate">
+          SERVICIOS TÉCNICOS
+        </span>
+      </div>
+
+      <div class="border-b border-charcoal/[0.14]">
+
+        <!-- 01 / Diseño Arquitectónico -->
+        <div class="border-t border-charcoal/[0.14] py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline">
+          <div class="md:col-span-2 font-mono text-xs uppercase tracking-[0.08em] text-slate">
+            01 /
+          </div>
+          <h3 class="md:col-span-4 text-lg sm:text-xl font-semibold tracking-[-0.02em] text-charcoal">
+            Diseño Arquitectónico
+          </h3>
+          <p class="md:col-span-6 text-sm sm:text-[15px] text-slate leading-relaxed">
+            Anteproyecto, planos ejecutivos, renders.
+          </p>
+        </div>
+
+        <!-- 02 / Construcción -->
+        <div class="border-t border-charcoal/[0.14] py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline">
+          <div class="md:col-span-2 font-mono text-xs uppercase tracking-[0.08em] text-slate">
+            02 /
+          </div>
+          <h3 class="md:col-span-4 text-lg sm:text-xl font-semibold tracking-[-0.02em] text-charcoal">
+            Construcción
+          </h3>
+          <p class="md:col-span-6 text-sm sm:text-[15px] text-slate leading-relaxed">
+            Ejecución integral de obra residencial y comercial.
+          </p>
+        </div>
+
+        <!-- 03 / Supervisión de Obra -->
+        <div class="border-t border-charcoal/[0.14] py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline">
+          <div class="md:col-span-2 font-mono text-xs uppercase tracking-[0.08em] text-slate">
+            03 /
+          </div>
+          <h3 class="md:col-span-4 text-lg sm:text-xl font-semibold tracking-[-0.02em] text-charcoal">
+            Supervisión de Obra
+          </h3>
+          <p class="md:col-span-6 text-sm sm:text-[15px] text-slate leading-relaxed">
+            Control de calidad, tiempos y presupuesto.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       CIERRE Y CONTACTO: Dos columnas limpias, sin formularios ni rellenos
+       ===================================================================== -->
+  <footer id="contacto" class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-16 sm:pt-24 pb-36 sm:pb-44 border-t border-charcoal/[0.14]">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
+
+      <!-- Columna 1: Identidad del estudio y ubicación -->
+      <div class="md:col-span-6 space-y-4">
+        <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-slate">
+          03 / ESTUDIO
+        </p>
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.025em] text-charcoal">
+          Espacios Arquitectos Mendoza
+        </h2>
+        <p class="font-mono text-xs uppercase tracking-[0.06em] text-slate">
+          ESPACIOS | Diseño y Construcción
+        </p>
+        <div class="pt-2 text-sm text-slate leading-relaxed space-y-1">
+          <p class="text-charcoal">Tehuacán, Puebla, México.</p>
+          <p>Diseño arquitectónico, construcción y supervisión de obra.</p>
+        </div>
+      </div>
+
+      <!-- Columna 2: Datos directos clicables -->
+      <div class="md:col-span-6">
+        <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-slate mb-6">
+          CONTACTO DIRECTO
+        </p>
+
+        <dl class="space-y-6">
+          <div>
+            <dt class="font-mono text-[10px] uppercase tracking-[0.08em] text-slate mb-1.5">
+              TELÉFONOS / WHATSAPP
+            </dt>
+            <dd class="text-base sm:text-lg text-charcoal font-medium tracking-[-0.01em] flex flex-wrap items-center gap-x-4 gap-y-1">
+              <a href="tel:+522381119058" class="hover:underline underline-offset-4">238 111 9058</a>
+              <span class="text-charcoal/25 font-light select-none" aria-hidden="true">/</span>
+              <a href="tel:+522381025227" class="hover:underline underline-offset-4">238 102 5227</a>
+            </dd>
+          </div>
+
+          <div>
+            <dt class="font-mono text-[10px] uppercase tracking-[0.08em] text-slate mb-1.5">
+              CORREO ELECTRÓNICO
+            </dt>
+            <dd class="text-sm sm:text-base text-charcoal">
+              <a href="mailto:espaciosarquitectoos@gmail.com" class="hover:underline underline-offset-4 break-all">
+                espaciosarquitectoos@gmail.com
+              </a>
+            </dd>
+          </div>
+
+          <div>
+            <dt class="font-mono text-[10px] uppercase tracking-[0.08em] text-slate mb-1.5">
+              INSTAGRAM
+            </dt>
+            <dd class="text-sm sm:text-base text-charcoal">
+              <a
+                href="https://www.instagram.com/espacios_arquitectos/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:underline underline-offset-4"
+              >
+                @espacios_arquitectos
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+    </div>
+
+    <div class="mt-20 pt-6 border-t border-charcoal/[0.12] flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
+      <span>ESPACIOS ARQUITECTOS MENDOZA</span>
+      <span>TEHUACÁN, PUEBLA, MÉXICO</span>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       ÚNICA BARRA DE ACCIÓN FLOTANTE (Estilo vidrio, backdrop-blur, borde 1px)
+       ===================================================================== -->
+  <div
+    role="region"
+    aria-label="Acción principal de contacto"
+    class="fixed bottom-4 sm:bottom-6 inset-x-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 z-50 bg-limestone/80 backdrop-blur-md border border-charcoal/[0.16] shadow-[0_12px_32px_-8px_rgba(28,30,33,0.16)] px-2.5 py-2 sm:pl-5 sm:pr-2.5 sm:py-2 rounded-[2px] flex items-center justify-between sm:justify-center gap-5"
+  >
+    <span class="hidden sm:inline-block font-mono text-[10px] uppercase tracking-[0.08em] text-slate whitespace-nowrap">
+      ESPACIOS · TEHUACÁN, PUE.
+    </span>
+    <a
+      id="whatsapp-cta"
+      href="#"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="w-full sm:w-auto inline-flex items-center justify-center bg-charcoal text-limestone text-xs sm:text-[13px] font-medium tracking-[0.01em] px-5 py-2.5 rounded-[2px] transition-colors duration-200 hover:bg-[#2C2F33] focus:outline-none focus-visible:ring-1 focus-visible:ring-charcoal whitespace-nowrap"
+    >
+      Agendar visita / Cotizar
+    </a>
+  </div>
+
+  <script>
+    // Variable única con el número principal de WhatsApp del estudio
+    const WHATSAPP_NUMBER = "522381119058";
+
+    (function initStudioPage() {
+      const ctaButton = document.getElementById("whatsapp-cta");
+      if (ctaButton) {
+        const message = encodeURIComponent(
+          "Hola, me interesa agendar una visita de obra o solicitar una cotización con Espacios Arquitectos Mendoza."
+        );
+        ctaButton.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + message;
+      }
+
+      // Calibración exacta edge-to-edge para la palabra monumental "ESPACIOS"
+      const titleEl = document.getElementById("monumental-title");
+      const stageEl = titleEl ? titleEl.parentElement : null;
+
+      function fitMonumentalWord() {
+        if (!titleEl || !stageEl) return;
+        const style = window.getComputedStyle(stageEl);
+        const padX = parseFloat(style.paddingLeft || "0") + parseFloat(style.paddingRight || "0");
+        const availableWidth = stageEl.clientWidth - padX - 2;
+        if (availableWidth <= 0) return;
+
+        titleEl.style.display = "inline-block";
+        titleEl.style.width = "auto";
+        titleEl.style.fontSize = "100px";
+
+        const measuredWidth = titleEl.getBoundingClientRect().width;
+        if (measuredWidth > 0) {
+          const exactSize = (availableWidth / measuredWidth) * 100;
+          titleEl.style.fontSize = exactSize.toFixed(2) + "px";
+        }
+
+        titleEl.style.display = "block";
+        titleEl.style.width = "100%";
+      }
+
+      fitMonumentalWord();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(fitMonumentalWord);
+      }
+      window.addEventListener("resize", fitMonumentalWord, { passive: true });
+    })();
+  </script>
+</body>
+</html>
