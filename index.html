@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ESPACIOS | Diseño y Construcción — Espacios Arquitectos Mendoza</title>
   <meta name="description" content="Espacios Arquitectos Mendoza. Diseño arquitectónico, construcción y supervisión de obra en Tehuacán, Puebla, México." />
 
-  <!-- Tipografía: Sans-Serif geométrica pesada (Inter) + Monoespaciada técnica (IBM Plex Mono) -->
+  <!-- Tipografía: Inter (óptica estilo SF Pro Display/Text) + IBM Plex Mono (precisión técnica) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS vía CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,13 +18,17 @@
       theme: {
         extend: {
           colors: {
+            alabaster: '#F5F5F7',
             limestone: '#F4F3EF',
-            concrete: '#EAEAE6',
-            charcoal: '#1C1E21',
-            slate: '#5A5F66'
+            concrete: '#E8E8ED',
+            obsidian: '#1D1D1F',
+            carbon: '#101113',
+            carbonCard: '#191B1E',
+            titanium: '#6E6E73',
+            silver: '#86868B'
           },
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', 'system-ui', 'sans-serif'],
             mono: ['"IBM Plex Mono"', 'monospace']
           }
         }
@@ -34,32 +38,50 @@
 
   <style>
     :root {
-      --bg-limestone: #F4F3EF;
-      --bg-concrete: #EAEAE6;
-      --ink-charcoal: #1C1E21;
-      --ink-slate: #5A5F66;
-      --line-hairline: rgba(28, 30, 33, 0.14);
+      --bg-alabaster: #F5F5F7;
+      --ink-obsidian: #1D1D1F;
+      --ink-titanium: #6E6E73;
+      --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     html {
-      background-color: var(--bg-limestone);
-      color: var(--ink-charcoal);
+      background-color: var(--bg-alabaster);
+      color: var(--ink-obsidian);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     }
 
     body {
-      background-color: var(--bg-limestone);
+      background-color: var(--bg-alabaster);
       overflow-x: clip;
     }
 
     ::selection {
-      background-color: #1C1E21;
-      color: #F4F3EF;
+      background-color: #1D1D1F;
+      color: #F5F5F7;
     }
 
-    /* Tipografía monumental edge-to-edge calibrada al ancho exacto del contenedor sin desbordamiento */
+    /* Cristal esmerilado calibrado al estilo Apple Global Nav */
+    .apple-glass-nav {
+      background: rgba(245, 245, 247, 0.76);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+    }
+
+    /* Barra flotante inferior estilo Apple Dynamic Pill */
+    .apple-floating-pill {
+      background: rgba(29, 29, 31, 0.84);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      box-shadow:
+        0 24px 60px -12px rgba(0, 0, 0, 0.36),
+        0 4px 16px -2px rgba(0, 0, 0, 0.16),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+    }
+
+    /* Tipografía monumental edge-to-edge con acabado metálico/arquitectónico sutil */
     .monumental-stage {
       container-type: inline-size;
       width: 100%;
@@ -67,142 +89,236 @@
 
     .monumental-word {
       font-size: 20.1cqw;
-      line-height: 0.86;
-      letter-spacing: -0.048em;
+      line-height: 0.85;
+      letter-spacing: -0.05em;
       font-weight: 800;
       white-space: nowrap;
       user-select: none;
+      background: linear-gradient(180deg, #1D1D1F 12%, #515156 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      will-change: transform;
     }
 
-    .hero-photo-overlap {
-      margin-top: clamp(-118px, -6.4vw, -20px);
+    .hero-frame-overlap {
+      margin-top: clamp(-96px, -5.2vw, -18px);
     }
 
-    /* Iluminación de estudio: una sola fuente de luz superior-izquierda proyectando sombra limpia hacia abajo-derecha */
-    .studio-shadow {
+    /* Sombra multicapa de iluminación de estudio estilo Apple Cinema Display */
+    .apple-cinema-shadow {
       box-shadow:
-        0 1px 2px rgba(28, 30, 33, 0.05),
-        14px 28px 54px -14px rgba(28, 30, 33, 0.18),
-        4px 10px 22px -6px rgba(28, 30, 33, 0.09);
+        0 2px 6px rgba(0, 0, 0, 0.04),
+        0 24px 64px -16px rgba(0, 0, 0, 0.18),
+        0 48px 100px -28px rgba(0, 0, 0, 0.14),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.06);
     }
 
-    /* Tratamiento fotográfico editorial sobrio */
-    .arch-photo {
-      filter: contrast(1.02) saturate(0.92);
+    /* Sombra sutil para tarjetas editoriales de galería */
+    .apple-card {
+      background: #FFFFFF;
+      border-radius: 26px;
+      box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.03),
+        0 18px 44px -16px rgba(0, 0, 0, 0.07);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      transition: transform 0.65s var(--ease-apple), box-shadow 0.65s var(--ease-apple);
     }
 
-    /* Único movimiento permitido: micro-animación fluida de entrada en el Hero */
-    @keyframes heroSettle {
+    .apple-card:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.04),
+        0 28px 64px -18px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Escala fotográfica suave en hover */
+    .apple-photo-wrap img {
+      transition: transform 0.85s var(--ease-apple), filter 0.6s ease;
+      filter: contrast(1.03) saturate(0.94);
+    }
+
+    .apple-card:hover .apple-photo-wrap img {
+      transform: scale(1.028);
+    }
+
+    /* Coreografía de aparición suave al desplazarse (Apple Reveal) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.9s var(--ease-apple), transform 0.9s var(--ease-apple);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 {
+      transition-delay: 0.08s;
+    }
+
+    .reveal-delay-2 {
+      transition-delay: 0.16s;
+    }
+
+    /* Animación inicial del Hero */
+    @keyframes heroLaunch {
       from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(16px) scale(0.992);
       }
       to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
       }
     }
 
-    .hero-entrance {
-      animation: heroSettle 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    .hero-launch {
+      animation: heroLaunch 1s var(--ease-apple) both;
+    }
+
+    .hero-launch-delayed {
+      animation: heroLaunch 1.1s var(--ease-apple) 0.12s both;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-entrance {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .hero-launch,
+      .hero-launch-delayed {
         animation: none;
+      }
+      .apple-card,
+      .apple-photo-wrap img {
+        transition: none;
       }
     }
   </style>
 </head>
 
-<body class="font-sans bg-limestone text-charcoal antialiased">
+<body class="font-sans bg-alabaster text-obsidian antialiased">
 
   <!-- =====================================================================
-       HEADER MINIMALISTA: Marca a la izquierda, ubicación/coordenadas a la derecha
+       APPLE GLOBAL FROSTED NAVBAR
        ===================================================================== -->
-  <header id="inicio" class="w-full border-b border-charcoal/[0.12]">
-    <div class="w-full px-4 sm:px-8 lg:px-10 h-14 sm:h-16 flex items-center justify-between gap-4">
-      <a href="#inicio" class="inline-flex items-center gap-2.5 text-charcoal focus:outline-none">
-        <span class="font-extrabold tracking-[-0.04em] text-sm sm:text-[15px] uppercase">ESPACIOS</span>
-        <span class="text-charcoal/25 font-light select-none" aria-hidden="true">|</span>
-        <span class="text-xs sm:text-[13px] font-normal text-slate tracking-[-0.01em]">Diseño y Construcción</span>
+  <header class="sticky top-0 z-40 w-full apple-glass-nav border-b border-black/[0.07]">
+    <div class="max-w-[1320px] mx-auto px-4 sm:px-8 h-[52px] flex items-center justify-between gap-4">
+      <a href="#inicio" class="inline-flex items-center gap-2.5 text-obsidian focus:outline-none">
+        <span class="font-extrabold tracking-[-0.04em] text-[14px] sm:text-[15px] uppercase">ESPACIOS</span>
+        <span class="text-black/20 font-light select-none" aria-hidden="true">|</span>
+        <span class="text-[12px] font-normal text-titanium tracking-[-0.01em]">Diseño y Construcción</span>
       </a>
 
-      <div class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-slate text-right leading-tight">
+      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-8 text-[12px] font-normal text-obsidian/80 tracking-[-0.01em]">
+        <a href="#archivo" class="hover:text-obsidian transition-colors">Archivo de Obra</a>
+        <a href="#alcance" class="hover:text-obsidian transition-colors">Alcance</a>
+        <a href="#proceso" class="hover:text-obsidian transition-colors">Proceso</a>
+        <a href="#contacto" class="hover:text-obsidian transition-colors">Contacto</a>
+      </nav>
+
+      <div class="font-mono text-[10px] uppercase tracking-[0.08em] text-titanium bg-black/[0.04] px-2.5 py-1 rounded-full">
         <span>TEHUACÁN, PUE.</span>
-        <span class="hidden md:inline"> · 18°27'41"N 97°23'34"W</span>
+        <span class="hidden lg:inline"> · 18°27'N</span>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="inicio">
 
     <!-- ===================================================================
-         HERO MONUMENTAL:
-         - Palabra "ESPACIOS" de lado a lado (edge-to-edge)
-         - Fotografía vertical superpuesta creando capas reales y sombra de estudio
-         - Metadatos técnicos discretos en las cuatro esquinas
+         HERO MONUMENTAL + ESCENARIO ARQUITECTÓNICO SUPERPUESTO
          =================================================================== -->
-    <section aria-label="Presentación del estudio" class="hero-entrance w-full pt-6 sm:pt-9 pb-20 sm:pb-28 lg:pb-36">
+    <section aria-label="Presentación Espacios Arquitectos Mendoza" class="w-full pt-8 sm:pt-12 lg:pt-16 pb-20 sm:pb-28 lg:pb-36">
 
-      <!-- Esquinas superiores: Metadatos técnicos -->
-      <div class="px-4 sm:px-8 lg:px-10 flex items-start justify-between gap-4 mb-8 sm:mb-12 lg:mb-14 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-slate">
-        <div class="leading-relaxed">
-          <p class="text-charcoal font-medium">ESPACIOS ARQUITECTOS MENDOZA</p>
-          <p>PRÁCTICA ARQUITECTÓNICA</p>
-        </div>
-        <div class="text-right leading-relaxed">
-          <p>DISEÑO / CONSTRUCCIÓN / SUPERVISIÓN</p>
-          <p class="md:hidden">18°27'41"N 97°23'34"W</p>
-          <p class="hidden md:block">ALT. 1,640 M S.N.M. — MÉXICO</p>
-        </div>
+      <!-- Metadatos técnicos superiores -->
+      <div class="hero-launch max-w-[1320px] mx-auto px-4 sm:px-8 flex items-center justify-between gap-4 mb-5 sm:mb-7 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.1em] text-titanium">
+        <span>ESPACIOS ARQUITECTOS MENDOZA</span>
+        <span class="hidden sm:inline">DISEÑO · CONSTRUCCIÓN · SUPERVISIÓN</span>
+        <span class="sm:hidden">18°27'41"N 97°23'34"W</span>
       </div>
 
-      <!-- Composición estructural: Título monumental edge-to-edge + Fotografía superpuesta en primer plano -->
+      <!-- Composición por capas: Tipografía monumental edge-to-edge + Ventana arquitectónica superpuesta -->
       <div class="relative w-full">
 
-        <!-- Plano 01 (Fondo estructural): Tipografía monumental de lado a lado (edge-to-edge) -->
-        <div class="monumental-stage relative z-0 w-full px-2 sm:px-4 lg:px-6">
-          <h1 id="monumental-title" class="monumental-word text-charcoal uppercase text-center w-full block">
+        <!-- Capa 01 (Fondo estructural): Palabra "ESPACIOS" de lado a lado -->
+        <div class="hero-launch monumental-stage relative z-0 w-full px-2 sm:px-5 lg:px-8">
+          <h1 id="monumental-title" class="monumental-word uppercase text-center w-full block">
             ESPACIOS
           </h1>
         </div>
 
-        <!-- Plano 02 (Primer plano superpuesto): Fotografía vertical protagónica tapando parcialmente las letras -->
-        <div class="hero-photo-overlap relative z-10 mx-auto w-[72%] max-w-[320px] sm:w-[46%] sm:max-w-[400px] lg:w-[29vw] lg:max-w-[500px]">
-          <figure>
-            <div class="aspect-[4/5] w-full bg-concrete studio-shadow border border-charcoal/[0.08] overflow-hidden">
+        <!-- Capa 02 (Primer plano superpuesto): Fotografía arquitectónica protagónica con acabado Cinema Frame -->
+        <div class="hero-launch-delayed hero-frame-overlap relative z-10 max-w-[1240px] mx-auto px-4 sm:px-8">
+          <figure class="relative rounded-[22px] sm:rounded-[28px] overflow-hidden bg-concrete apple-cinema-shadow">
+            <div class="aspect-[4/5] sm:aspect-[16/10] lg:aspect-[16/9] w-full relative overflow-hidden">
               <!-- =========================================================
                    FOTO DE INSTAGRAM — HERO PRINCIPAL:
-                   Reemplazar src con la fotografía vertical de la fachada principal
-                   de "Bosque de Agua 706" publicada en @espacios_arquitectos
+                   Reemplazar src con la fotografía principal de la fachada de
+                   "Bosque de Agua 706" publicada en @espacios_arquitectos
                    ========================================================= -->
               <img
-                src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&w=1200&q=85"
-                alt="Volumetría residencial en concreto y muros blancos bajo luz natural — Bosque de Agua 706"
-                class="arch-photo w-full h-full object-cover object-center block"
+                src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&w=1800&q=88"
+                alt="Bosque de Agua 706 — Arquitectura residencial contemporánea en concreto y volúmenes blancos"
+                class="w-full h-full object-cover object-center block"
+                style="filter: contrast(1.03) saturate(0.94);"
                 fetchpriority="high"
               />
+
+              <!-- Gradiente sutil inferior exclusivamente para lectura de ficha técnica sobre cristal -->
+              <div class="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/55 via-black/15 to-transparent pointer-events-none"></div>
+
+              <!-- Ficha técnica flotante estilo HUD sobre la fotografía -->
+              <figcaption class="absolute bottom-3 sm:bottom-5 inset-x-3 sm:inset-x-5 px-4 py-3 sm:px-5 sm:py-3.5 rounded-[16px] bg-black/40 backdrop-blur-xl border border-white/[0.16] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4">
+                <div class="flex items-center gap-3">
+                  <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-white/70">OBRA 01</span>
+                  <span class="h-3 w-[1px] bg-white/25" aria-hidden="true"></span>
+                  <span class="text-xs sm:text-[13px] font-medium tracking-[-0.01em]">Bosque de Agua 706 — Residencial en pendiente</span>
+                </div>
+                <span class="font-mono text-[10px] uppercase tracking-[0.09em] text-white/75">
+                  TEHUACÁN, PUEBLA · 18°27'41"N 97°23'34"W
+                </span>
+              </figcaption>
             </div>
-            <figcaption class="mt-3.5 flex items-baseline justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
-              <span>REF. BOSQUE DE AGUA 706</span>
-              <span>TEHUACÁN, PUE.</span>
-            </figcaption>
           </figure>
         </div>
 
       </div>
 
-      <!-- Esquinas inferiores: Metadatos técnicos y teléfonos -->
-      <div class="px-4 sm:px-8 lg:px-10 mt-14 sm:mt-20 lg:mt-24">
-        <div class="pt-4 border-t border-charcoal/[0.12] flex flex-col sm:flex-row sm:items-end justify-between gap-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-slate">
-          <div class="leading-relaxed">
-            <p>UBICACIÓN BASE: TEHUACÁN, PUEBLA, MÉXICO</p>
-            <p>OBRA RESIDENCIAL Y COMERCIAL</p>
+      <!-- Manifiesto editorial con cadencia tipográfica bicolor estilo Apple -->
+      <div class="reveal max-w-[1060px] mx-auto px-4 sm:px-8 mt-16 sm:mt-24 lg:mt-28">
+        <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-titanium mb-4">
+          PRÁCTICA ARQUITECTÓNICA · TEHUACÁN, PUEBLA
+        </p>
+        <p class="text-2xl sm:text-4xl lg:text-[42px] leading-[1.16] tracking-[-0.032em] font-semibold text-obsidian">
+          Arquitectura proyectada para construirse.
+          <span class="text-silver font-medium">
+            Desarrollamos proyecto ejecutivo, edificación integral y supervisión técnica de obra respondiendo a la topografía real del sitio y a la honestidad de cada material.
+          </span>
+        </p>
+      </div>
+
+      <!-- Franja técnica de especificaciones del estudio (sin métricas inventadas) -->
+      <div class="reveal max-w-[1240px] mx-auto px-4 sm:px-8 mt-14 sm:mt-20">
+        <div class="border-y border-black/[0.08] py-7 sm:py-8 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-[0.1em] text-silver mb-1.5">UBICACIÓN DE OPERACIÓN</p>
+            <p class="text-[15px] font-semibold tracking-[-0.015em] text-obsidian">Tehuacán, Puebla, México</p>
           </div>
-          <div class="sm:text-right leading-relaxed">
-            <p>TEL. <a href="tel:+522381119058" class="text-charcoal hover:underline">238 111 9058</a> · <a href="tel:+522381025227" class="text-charcoal hover:underline">238 102 5227</a></p>
-            <p>IG. <a href="https://www.instagram.com/espacios_arquitectos/" target="_blank" rel="noopener noreferrer" class="hover:text-charcoal transition-colors">@ESPACIOS_ARQUITECTOS</a></p>
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-[0.1em] text-silver mb-1.5">ESPECIALIDAD</p>
+            <p class="text-[15px] font-semibold tracking-[-0.015em] text-obsidian">Diseño arquitectónico, construcción y supervisión</p>
+          </div>
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-[0.1em] text-silver mb-1.5">LÍNEA DIRECTA</p>
+            <p class="text-[15px] font-semibold tracking-[-0.015em] text-obsidian">
+              <a href="tel:+522381119058" class="hover:underline underline-offset-4">238 111 9058</a>
+              <span class="text-black/25 mx-1.5 font-normal">/</span>
+              <a href="tel:+522381025227" class="hover:underline underline-offset-4">238 102 5227</a>
+            </p>
           </div>
         </div>
       </div>
@@ -210,75 +326,91 @@
     </section>
 
     <!-- ===================================================================
-         MANIFIESTO CORTO (2-3 líneas técnicas con amplio espacio vacío)
+         ARCHIVO DE OBRA — COMPOSICIÓN EDITORIAL ASIMÉTRICA ESTILO APPLE GALLERY
          =================================================================== -->
-    <section aria-label="Enfoque técnico" class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-24 sm:py-36 lg:py-48">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-        <div class="lg:col-span-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-slate pt-1.5">
-          00 / PRÁCTICA
-        </div>
-        <div class="lg:col-span-8">
-          <p class="text-xl sm:text-2xl lg:text-[27px] leading-[1.42] tracking-[-0.02em] font-normal text-charcoal max-w-[44ch]">
-            Despacho dedicado al proyecto ejecutivo, construcción y supervisión técnica de obra en Tehuacán, Puebla. Cada edificación responde a la topografía del sitio, precisión estructural y honestidad en el uso de los materiales.
+    <section id="archivo" aria-labelledby="titulo-archivo" class="max-w-[1240px] mx-auto px-4 sm:px-8 py-20 sm:py-28 lg:py-36">
+
+      <!-- Encabezado de sección a gran escala -->
+      <div class="reveal mb-12 sm:mb-16 lg:mb-20 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-titanium mb-3">
+            01 · ARCHIVO DE OBRA
           </p>
+          <h2 id="titulo-archivo" class="text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-[-0.038em] leading-[1.06] text-obsidian">
+            Obra seleccionada. <span class="text-silver">Materia y proporción.</span>
+          </h2>
         </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         ARCHIVO DE OBRA (Portafolio editorial asimétrico, NO grid simétrico)
-         =================================================================== -->
-    <section id="archivo" aria-labelledby="titulo-archivo" class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-10 pb-28 sm:pb-40 lg:pb-52">
-
-      <!-- Cabecera técnica de sección -->
-      <div class="border-t border-charcoal/[0.14] pt-4 mb-16 sm:mb-24 lg:mb-32 flex flex-wrap items-baseline justify-between gap-4">
-        <h2 id="titulo-archivo" class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-charcoal font-medium">
-          01 / ARCHIVO DE OBRA
-        </h2>
-        <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-slate">
-          REGISTRO CONSTRUCTIVO — SELECCIÓN
-        </span>
+        <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-titanium">
+          SELECCIONA UNA LÁMINA PARA AMPLIAR FICHA
+        </p>
       </div>
 
-      <!-- Secuencia editorial asimétrica sobre retícula de 12 columnas -->
-      <div class="space-y-24 sm:space-y-36 lg:space-y-48">
+      <!-- Bento / Retícula editorial asimétrica (12 columnas, proporciones diferenciadas) -->
+      <div class="space-y-6 sm:space-y-8">
 
-        <!-- OBRA 01: BOSQUE DE AGUA 706 (Anclaje izquierdo amplio, columnas 1 a 8) -->
-        <article class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
-          <div class="lg:col-span-8">
-            <div class="aspect-[16/11] w-full bg-concrete border border-charcoal/[0.08] overflow-hidden">
-              <!-- =========================================================
-                   FOTO DE INSTAGRAM [01] — BOSQUE DE AGUA 706 (EXTERIOR):
-                   Reemplazar src con la fotografía exterior en pendiente de
-                   "Bosque de Agua 706" (@espacios_arquitectos): volúmenes en blanco,
-                   piedra natural, madera vertical y cancelería negra.
-                   ========================================================= -->
-              <img
-                src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=85"
-                alt="Bosque de Agua 706 — Residencia en pendiente con volúmenes blancos, madera vertical y cancelería negra"
-                class="arch-photo w-full h-full object-cover object-center block"
-                loading="lazy"
-              />
-            </div>
+        <!-- OBRA 01: BOSQUE DE AGUA 706 — Lámina panorámica principal (12 columnas) -->
+        <article
+          class="reveal apple-card p-3 sm:p-4 cursor-pointer group"
+          tabindex="0"
+          role="button"
+          aria-label="Ampliar ficha técnica de Bosque de Agua 706"
+          data-project-title="Bosque de Agua 706"
+          data-project-category="01 · Residencial en pendiente"
+          data-project-desc="Volúmenes en blanco, piedra natural, madera vertical y cancelería negra."
+          data-project-location="Tehuacán, Puebla"
+          data-project-img="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1800&q=88"
+        >
+          <div class="apple-photo-wrap aspect-[16/11] sm:aspect-[16/9] lg:aspect-[21/10] w-full rounded-[18px] sm:rounded-[20px] bg-concrete overflow-hidden">
+            <!-- =========================================================
+                 FOTO DE INSTAGRAM [01] — BOSQUE DE AGUA 706 (EXTERIOR):
+                 Reemplazar src con la fotografía exterior en pendiente de
+                 "Bosque de Agua 706" (@espacios_arquitectos): volúmenes en blanco,
+                 piedra natural, madera vertical y cancelería negra.
+                 ========================================================= -->
+            <img
+              src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1800&q=88"
+              alt="Bosque de Agua 706 — Volúmenes en blanco, piedra natural, madera vertical y cancelería negra"
+              class="w-full h-full object-cover object-center block"
+              loading="lazy"
+            />
           </div>
 
-          <div class="lg:col-span-4 border-t border-charcoal/[0.14] pt-3.5">
-            <p class="font-mono text-[10px] uppercase tracking-[0.08em] text-slate mb-2">
-              01 · RESIDENCIAL EN PENDIENTE
-            </p>
-            <h3 class="text-base sm:text-lg font-semibold tracking-[-0.02em] text-charcoal uppercase mb-2">
-              BOSQUE DE AGUA 706
-            </h3>
-            <p class="text-sm leading-relaxed text-slate max-w-[36ch]">
-              Volúmenes en blanco, piedra natural, madera vertical y cancelería negra.
-            </p>
+          <div class="px-2 sm:px-4 pt-5 pb-2 flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <p class="font-mono text-[10px] uppercase tracking-[0.1em] text-silver mb-1.5">
+                01 · RESIDENCIAL EN PENDIENTE
+              </p>
+              <h3 class="text-xl sm:text-2xl font-semibold tracking-[-0.025em] text-obsidian">
+                Bosque de Agua 706
+              </h3>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4 md:gap-8">
+              <p class="text-sm text-titanium leading-relaxed max-w-[44ch]">
+                Volúmenes en blanco, piedra natural, madera vertical y cancelería negra.
+              </p>
+              <span class="self-start sm:self-center font-mono text-[10px] uppercase tracking-[0.08em] text-obsidian bg-alabaster px-3.5 py-1.5 rounded-full border border-black/[0.06] whitespace-nowrap group-hover:bg-obsidian group-hover:text-white transition-colors">
+                Ficha técnica
+              </span>
+            </div>
           </div>
         </article>
 
-        <!-- OBRA 02: INTERIOR 706 (Desplazado a la derecha, formato vertical, columnas 7 a 12) -->
-        <article class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          <div class="w-[88%] ml-auto sm:w-[74%] lg:w-full lg:col-start-7 lg:col-span-6">
-            <div class="aspect-[3/4] w-full bg-concrete border border-charcoal/[0.08] overflow-hidden">
+        <!-- PAR ASIMÉTRICO: OBRA 02 (7 columnas) + OBRA 03 (5 columnas) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+
+          <!-- OBRA 02: INTERIOR 706 (7 columnas) -->
+          <article
+            class="reveal apple-card p-3 sm:p-4 lg:col-span-7 flex flex-col justify-between cursor-pointer group"
+            tabindex="0"
+            role="button"
+            aria-label="Ampliar ficha técnica de Interior 706"
+            data-project-title="Interior 706"
+            data-project-category="02 · Circulación vertical"
+            data-project-desc="Escalera en concreto con recubrimiento cerámico claro, barandal en acero inoxidable e iluminación indirecta."
+            data-project-location="Tehuacán, Puebla"
+            data-project-img="https://images.unsplash.com/photo-1601993957728-1e56ab70c5a8?auto=format&fit=crop&w=1400&q=88"
+          >
+            <div class="apple-photo-wrap aspect-[4/4.3] w-full rounded-[18px] sm:rounded-[20px] bg-concrete overflow-hidden">
               <!-- =========================================================
                    FOTO DE INSTAGRAM [02] — INTERIOR 706 (ESCALERA):
                    Reemplazar src con la fotografía vertical de la escalera de
@@ -286,33 +418,44 @@
                    cerámico claro, barandal en acero inoxidable e iluminación indirecta.
                    ========================================================= -->
               <img
-                src="https://images.unsplash.com/photo-1601993957728-1e56ab70c5a8?auto=format&fit=crop&w=1200&q=85"
-                alt="Interior 706 — Circulación vertical en concreto y recubrimiento claro con iluminación indirecta"
-                class="arch-photo w-full h-full object-cover object-center block"
+                src="https://images.unsplash.com/photo-1601993957728-1e56ab70c5a8?auto=format&fit=crop&w=1400&q=88"
+                alt="Interior 706 — Escalera en concreto con recubrimiento cerámico claro e iluminación indirecta"
+                class="w-full h-full object-cover object-center block"
                 loading="lazy"
               />
             </div>
 
-            <div class="mt-4 border-t border-charcoal/[0.14] pt-3.5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-              <div>
-                <p class="font-mono text-[10px] uppercase tracking-[0.08em] text-slate mb-1.5">
+            <div class="px-2 sm:px-3 pt-5 pb-2">
+              <div class="flex items-center justify-between gap-3 mb-1.5">
+                <p class="font-mono text-[10px] uppercase tracking-[0.1em] text-silver">
                   02 · CIRCULACIÓN VERTICAL
                 </p>
-                <h3 class="text-base sm:text-lg font-semibold tracking-[-0.02em] text-charcoal uppercase">
-                  INTERIOR 706
-                </h3>
+                <span class="font-mono text-[10px] uppercase tracking-[0.08em] text-titanium group-hover:text-obsidian transition-colors">
+                  Ampliar
+                </span>
               </div>
-              <p class="text-sm leading-relaxed text-slate sm:max-w-[34ch] sm:text-right">
+              <h3 class="text-xl font-semibold tracking-[-0.025em] text-obsidian mb-2">
+                Interior 706
+              </h3>
+              <p class="text-sm text-titanium leading-relaxed">
                 Escalera en concreto con recubrimiento cerámico claro, barandal en acero inoxidable e iluminación indirecta.
               </p>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <!-- OBRA 03: BAÑO 706 (Desfase interior izquierdo con margen abierto, columnas 2 a 6) -->
-        <article class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
-          <div class="w-[86%] mr-auto sm:w-[70%] lg:w-full lg:col-start-2 lg:col-span-5">
-            <div class="aspect-[4/5] w-full bg-concrete border border-charcoal/[0.08] overflow-hidden">
+          <!-- OBRA 03: BAÑO 706 (5 columnas) -->
+          <article
+            class="reveal reveal-delay-1 apple-card p-3 sm:p-4 lg:col-span-5 flex flex-col justify-between cursor-pointer group"
+            tabindex="0"
+            role="button"
+            aria-label="Ampliar ficha técnica de Baño 706"
+            data-project-title="Baño 706"
+            data-project-category="03 · Interiores"
+            data-project-desc="Cubierta volada en piedra, lavabo de sobreponer, espejo circular retroiluminado y cancelería en cristal templado."
+            data-project-location="Tehuacán, Puebla"
+            data-project-img="https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1400&q=88"
+          >
+            <div class="apple-photo-wrap aspect-[4/5] lg:aspect-auto lg:flex-1 min-h-[320px] w-full rounded-[18px] sm:rounded-[20px] bg-concrete overflow-hidden">
               <!-- =========================================================
                    FOTO DE INSTAGRAM [03] — BAÑO 706 (INTERIORES):
                    Reemplazar src con la fotografía vertical de "Baño 706"
@@ -320,55 +463,87 @@
                    sobreponer, espejo circular retroiluminado y cristal templado.
                    ========================================================= -->
               <img
-                src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1200&q=85"
+                src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1400&q=88"
                 alt="Baño 706 — Cubierta volada en piedra, lavabo de sobreponer, espejo circular retroiluminado y cristal templado"
-                class="arch-photo w-full h-full object-cover object-center block"
+                class="w-full h-full object-cover object-center block"
                 loading="lazy"
               />
             </div>
-          </div>
 
-          <div class="lg:col-start-7 lg:col-span-4 border-t border-charcoal/[0.14] pt-3.5">
-            <p class="font-mono text-[10px] uppercase tracking-[0.08em] text-slate mb-2">
-              03 · INTERIORES
-            </p>
-            <h3 class="text-base sm:text-lg font-semibold tracking-[-0.02em] text-charcoal uppercase mb-2">
-              BAÑO 706
-            </h3>
-            <p class="text-sm leading-relaxed text-slate max-w-[36ch]">
-              Cubierta volada en piedra, lavabo de sobreponer, espejo circular retroiluminado y cancelería en cristal templado.
-            </p>
-          </div>
-        </article>
+            <div class="px-2 sm:px-3 pt-5 pb-2">
+              <div class="flex items-center justify-between gap-3 mb-1.5">
+                <p class="font-mono text-[10px] uppercase tracking-[0.1em] text-silver">
+                  03 · INTERIORES
+                </p>
+                <span class="font-mono text-[10px] uppercase tracking-[0.08em] text-titanium group-hover:text-obsidian transition-colors">
+                  Ampliar
+                </span>
+              </div>
+              <h3 class="text-xl font-semibold tracking-[-0.025em] text-obsidian mb-2">
+                Baño 706
+              </h3>
+              <p class="text-sm text-titanium leading-relaxed">
+                Cubierta volada en piedra, lavabo de sobreponer, espejo circular retroiluminado y cancelería en cristal templado.
+              </p>
+            </div>
+          </article>
 
-        <!-- OBRA 04: ESPACIO COMERCIAL (Lámina horizontal desplazada a la derecha, columnas 5 a 12) -->
-        <article class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
-          <div class="order-2 lg:order-1 lg:col-start-1 lg:col-span-4 border-t border-charcoal/[0.14] pt-3.5">
-            <p class="font-mono text-[10px] uppercase tracking-[0.08em] text-slate mb-2">
-              04 · ARQUITECTURA DE HOSPITALIDAD
-            </p>
-            <h3 class="text-base sm:text-lg font-semibold tracking-[-0.02em] text-charcoal uppercase mb-2">
-              ESPACIO COMERCIAL
-            </h3>
-            <p class="text-sm leading-relaxed text-slate max-w-[36ch]">
-              Cubierta de palapa, barra retroiluminada e interiorismo contemporáneo.
-            </p>
-          </div>
+        </div>
 
-          <div class="order-1 lg:order-2 lg:col-start-5 lg:col-span-8">
-            <div class="aspect-[16/10] w-full bg-concrete border border-charcoal/[0.08] overflow-hidden">
-              <!-- =========================================================
-                   FOTO DE INSTAGRAM [04] — ESPACIO COMERCIAL (HOSPITALIDAD):
-                   Reemplazar src con la fotografía horizontal de "Espacio Comercial"
-                   (@espacios_arquitectos): cubierta de palapa, barra retroiluminada
-                   e interiorismo contemporáneo.
-                   ========================================================= -->
-              <img
-                src="https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=1600&q=85"
-                alt="Espacio Comercial — Barra retroiluminada e interiorismo contemporáneo de hospitalidad"
-                class="arch-photo w-full h-full object-cover object-center block"
-                loading="lazy"
-              />
+        <!-- OBRA 04: ESPACIO COMERCIAL — Composición horizontal editorial dividida (4 cols texto + 8 cols imagen) -->
+        <article
+          class="reveal apple-card p-3 sm:p-4 cursor-pointer group"
+          tabindex="0"
+          role="button"
+          aria-label="Ampliar ficha técnica de Espacio Comercial"
+          data-project-title="Espacio Comercial"
+          data-project-category="04 · Arquitectura de hospitalidad"
+          data-project-desc="Cubierta de palapa, barra retroiluminada e interiorismo contemporáneo."
+          data-project-location="Tehuacán, Puebla"
+          data-project-img="https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=1800&q=88"
+        >
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+            <div class="order-2 lg:order-1 lg:col-span-4 px-2 sm:px-4 py-2 lg:py-6 flex flex-col justify-between h-full">
+              <div>
+                <p class="font-mono text-[10px] uppercase tracking-[0.1em] text-silver mb-2">
+                  04 · ARQUITECTURA DE HOSPITALIDAD
+                </p>
+                <h3 class="text-2xl sm:text-[26px] font-semibold tracking-[-0.028em] text-obsidian mb-3">
+                  Espacio Comercial
+                </h3>
+                <p class="text-sm sm:text-[15px] text-titanium leading-relaxed mb-6">
+                  Cubierta de palapa, barra retroiluminada e interiorismo contemporáneo.
+                </p>
+              </div>
+
+              <div class="space-y-4">
+                <div class="flex flex-wrap gap-2">
+                  <span class="font-mono text-[10px] uppercase tracking-[0.06em] text-titanium bg-alabaster px-2.5 py-1 rounded-md">Palapa estructural</span>
+                  <span class="font-mono text-[10px] uppercase tracking-[0.06em] text-titanium bg-alabaster px-2.5 py-1 rounded-md">Barra retroiluminada</span>
+                </div>
+                <div>
+                  <span class="inline-block font-mono text-[10px] uppercase tracking-[0.08em] text-obsidian bg-alabaster px-3.5 py-1.5 rounded-full border border-black/[0.06] group-hover:bg-obsidian group-hover:text-white transition-colors">
+                    Ficha técnica
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="order-1 lg:order-2 lg:col-span-8">
+              <div class="apple-photo-wrap aspect-[16/10] w-full rounded-[18px] sm:rounded-[20px] bg-concrete overflow-hidden">
+                <!-- =========================================================
+                     FOTO DE INSTAGRAM [04] — ESPACIO COMERCIAL (HOSPITALIDAD):
+                     Reemplazar src con la fotografía horizontal de "Espacio Comercial"
+                     (@espacios_arquitectos): cubierta de palapa, barra retroiluminada
+                     e interiorismo contemporáneo.
+                     ========================================================= -->
+                <img
+                  src="https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=1800&q=88"
+                  alt="Espacio Comercial — Cubierta de palapa, barra retroiluminada e interiorismo contemporáneo"
+                  class="w-full h-full object-cover object-center block"
+                  loading="lazy"
+                />
+              </div>
             </div>
           </div>
         </article>
@@ -377,180 +552,311 @@
     </section>
 
     <!-- ===================================================================
-         ALCANCE DE TRABAJO (Lista editorial separada únicamente por líneas
-         horizontales de 1px, sin tarjetas ni íconos)
+         SECCIÓN DARK TITANIUM ("PRO" ARCHITECTURAL MODE) — ALCANCE DE TRABAJO
+         Lista editorial separada por líneas horizontales de 1px, cero tarjetas con ícono
          =================================================================== -->
-    <section id="alcance" aria-labelledby="titulo-alcance" class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-24 sm:py-36 lg:py-44">
+    <section id="alcance" aria-labelledby="titulo-alcance" class="w-full bg-carbon text-alabaster py-24 sm:py-32 lg:py-44">
+      <div class="max-w-[1240px] mx-auto px-4 sm:px-8">
 
-      <div class="mb-12 sm:mb-16 flex flex-wrap items-baseline justify-between gap-4">
-        <h2 id="titulo-alcance" class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-charcoal font-medium">
-          02 / ALCANCE DE TRABAJO
+        <div class="reveal max-w-[820px] mb-16 sm:mb-24">
+          <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-silver mb-3">
+            02 · ALCANCE DE TRABAJO
+          </p>
+          <h2 id="titulo-alcance" class="text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-[-0.038em] leading-[1.06] text-white">
+            Un solo frente técnico. <span class="text-silver">Del trazo ejecutivo a la obra terminada.</span>
+          </h2>
+        </div>
+
+        <!-- Lista editorial separada exclusivamente por líneas de 1px -->
+        <div class="border-b border-white/[0.11]">
+
+          <!-- 01 / Diseño Arquitectónico -->
+          <div class="reveal border-t border-white/[0.11] py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start transition-colors duration-300 hover:bg-white/[0.02] px-2 sm:px-4 -mx-2 sm:-mx-4">
+            <div class="lg:col-span-2 font-mono text-xs uppercase tracking-[0.1em] text-silver pt-1.5">
+              01 /
+            </div>
+            <div class="lg:col-span-4">
+              <h3 class="text-2xl sm:text-[26px] font-semibold tracking-[-0.025em] text-white">
+                Diseño Arquitectónico
+              </h3>
+            </div>
+            <div class="lg:col-span-6 space-y-4">
+              <p class="text-base sm:text-lg text-[#D2D2D7] leading-relaxed">
+                Anteproyecto, planos ejecutivos, renders.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="font-mono text-[10px] uppercase tracking-[0.07em] text-silver border border-white/[0.1] bg-white/[0.03] px-3 py-1 rounded-full">Programa y zonificación</span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.07em] text-silver border border-white/[0.1] bg-white/[0.03] px-3 py-1 rounded-full">Planos constructivos</span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.07em] text-silver border border-white/[0.1] bg-white/[0.03] px-3 py-1 rounded-full">Visualización 3D</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 02 / Construcción -->
+          <div class="reveal border-t border-white/[0.11] py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start transition-colors duration-300 hover:bg-white/[0.02] px-2 sm:px-4 -mx-2 sm:-mx-4">
+            <div class="lg:col-span-2 font-mono text-xs uppercase tracking-[0.1em] text-silver pt-1.5">
+              02 /
+            </div>
+            <div class="lg:col-span-4">
+              <h3 class="text-2xl sm:text-[26px] font-semibold tracking-[-0.025em] text-white">
+                Construcción
+              </h3>
+            </div>
+            <div class="lg:col-span-6 space-y-4">
+              <p class="text-base sm:text-lg text-[#D2D2D7] leading-relaxed">
+                Ejecución integral de obra residencial y comercial.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="font-mono text-[10px] uppercase tracking-[0.07em] text-silver border border-white/[0.1] bg-white/[0.03] px-3 py-1 rounded-full">Cimentación y estructura</span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.07em] text-silver border border-white/[0.1] bg-white/[0.03] px-3 py-1 rounded-full">Instalaciones especiales</span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.07em] text-silver border border-white/[0.1] bg-white/[0.03] px-3 py-1 rounded-full">Acabados y carpintería</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 03 / Supervisión de Obra -->
+          <div class="reveal border-t border-white/[0.11] py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start transition-colors duration-300 hover:bg-white/[0.02] px-2 sm:px-4 -mx-2 sm:-mx-4">
+            <div class="lg:col-span-2 font-mono text-xs uppercase tracking-[0.1em] text-silver pt-1.5">
+              03 /
+            </div>
+            <div class="lg:col-span-4">
+              <h3 class="text-2xl sm:text-[26px] font-semibold tracking-[-0.025em] text-white">
+                Supervisión de Obra
+              </h3>
+            </div>
+            <div class="lg:col-span-6 space-y-4">
+              <p class="text-base sm:text-lg text-[#D2D2D7] leading-relaxed">
+                Control de calidad, tiempos y presupuesto.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="font-mono text-[10px] uppercase tracking-[0.07em] text-silver border border-white/[0.1] bg-white/[0.03] px-3 py-1 rounded-full">Bitácora en sitio</span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.07em] text-silver border border-white/[0.1] bg-white/[0.03] px-3 py-1 rounded-full">Control presupuestal</span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.07em] text-silver border border-white/[0.1] bg-white/[0.03] px-3 py-1 rounded-full">Auditoría de materiales</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECUENCIA TÉCNICA DE EJECUCIÓN (Claridad operativa estilo Apple)
+         =================================================================== -->
+    <section id="proceso" aria-labelledby="titulo-proceso" class="max-w-[1240px] mx-auto px-4 sm:px-8 py-24 sm:py-32 lg:py-40">
+      <div class="reveal mb-14 sm:mb-20">
+        <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-titanium mb-3">
+          03 · METODOLOGÍA DE OBRA
+        </p>
+        <h2 id="titulo-proceso" class="text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-[-0.035em] leading-[1.1] text-obsidian max-w-[26ch]">
+          Proceso claro desde la primera visita al terreno.
         </h2>
-        <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-slate">
-          SERVICIOS TÉCNICOS
-        </span>
       </div>
 
-      <div class="border-b border-charcoal/[0.14]">
-
-        <!-- 01 / Diseño Arquitectónico -->
-        <div class="border-t border-charcoal/[0.14] py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline">
-          <div class="md:col-span-2 font-mono text-xs uppercase tracking-[0.08em] text-slate">
-            01 /
-          </div>
-          <h3 class="md:col-span-4 text-lg sm:text-xl font-semibold tracking-[-0.02em] text-charcoal">
-            Diseño Arquitectónico
-          </h3>
-          <p class="md:col-span-6 text-sm sm:text-[15px] text-slate leading-relaxed">
-            Anteproyecto, planos ejecutivos, renders.
+      <div class="reveal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 border-t border-black/[0.09] pt-10">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-silver mb-3">FASE 01</p>
+          <h3 class="text-lg font-semibold tracking-[-0.02em] text-obsidian mb-2">Reconocimiento en sitio</h3>
+          <p class="text-sm text-titanium leading-relaxed">
+            Revisión física del predio o inmueble en Tehuacán, orientación solar, pendientes y requerimientos del programa.
           </p>
         </div>
 
-        <!-- 02 / Construcción -->
-        <div class="border-t border-charcoal/[0.14] py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline">
-          <div class="md:col-span-2 font-mono text-xs uppercase tracking-[0.08em] text-slate">
-            02 /
-          </div>
-          <h3 class="md:col-span-4 text-lg sm:text-xl font-semibold tracking-[-0.02em] text-charcoal">
-            Construcción
-          </h3>
-          <p class="md:col-span-6 text-sm sm:text-[15px] text-slate leading-relaxed">
-            Ejecución integral de obra residencial y comercial.
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-silver mb-3">FASE 02</p>
+          <h3 class="text-lg font-semibold tracking-[-0.02em] text-obsidian mb-2">Anteproyecto</h3>
+          <p class="text-sm text-titanium leading-relaxed">
+            Propuesta volumétrica, distribución espacial, selección de materiales y visualización arquitectónica previa a obra.
           </p>
         </div>
 
-        <!-- 03 / Supervisión de Obra -->
-        <div class="border-t border-charcoal/[0.14] py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline">
-          <div class="md:col-span-2 font-mono text-xs uppercase tracking-[0.08em] text-slate">
-            03 /
-          </div>
-          <h3 class="md:col-span-4 text-lg sm:text-xl font-semibold tracking-[-0.02em] text-charcoal">
-            Supervisión de Obra
-          </h3>
-          <p class="md:col-span-6 text-sm sm:text-[15px] text-slate leading-relaxed">
-            Control de calidad, tiempos y presupuesto.
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-silver mb-3">FASE 03</p>
+          <h3 class="text-lg font-semibold tracking-[-0.02em] text-obsidian mb-2">Proyecto ejecutivo</h3>
+          <p class="text-sm text-titanium leading-relaxed">
+            Documentación técnica completa, catálogo de conceptos y presupuesto desglosado por partidas constructivas.
           </p>
         </div>
 
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-silver mb-3">FASE 04</p>
+          <h3 class="text-lg font-semibold tracking-[-0.02em] text-obsidian mb-2">Edificación y control</h3>
+          <p class="text-sm text-titanium leading-relaxed">
+            Dirección constructiva, supervisión de calidad en cada partida y seguimiento puntual de cronograma hasta entrega.
+          </p>
+        </div>
       </div>
     </section>
 
   </main>
 
   <!-- =====================================================================
-       CIERRE Y CONTACTO: Dos columnas limpias, sin formularios ni rellenos
+       CIERRE Y CONTACTO — LÁMINA DE ESTUDIO EN DOS COLUMNAS LIMPIAS
        ===================================================================== -->
-  <footer id="contacto" class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-16 sm:pt-24 pb-36 sm:pb-44 border-t border-charcoal/[0.14]">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
+  <footer id="contacto" class="max-w-[1240px] mx-auto px-4 sm:px-8 pt-6 pb-36 sm:pb-44">
 
-      <!-- Columna 1: Identidad del estudio y ubicación -->
-      <div class="md:col-span-6 space-y-4">
-        <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-slate">
-          03 / ESTUDIO
-        </p>
-        <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.025em] text-charcoal">
-          Espacios Arquitectos Mendoza
-        </h2>
-        <p class="font-mono text-xs uppercase tracking-[0.06em] text-slate">
-          ESPACIOS | Diseño y Construcción
-        </p>
-        <div class="pt-2 text-sm text-slate leading-relaxed space-y-1">
-          <p class="text-charcoal">Tehuacán, Puebla, México.</p>
-          <p>Diseño arquitectónico, construcción y supervisión de obra.</p>
+    <div class="reveal bg-white rounded-[28px] p-7 sm:p-12 lg:p-16 border border-black/[0.05] shadow-[0_20px_50px_-20px_rgba(0,0,0,0.07)]">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-10">
+
+        <!-- Columna 1: Identidad del despacho -->
+        <div class="md:col-span-6 flex flex-col justify-between space-y-8">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-silver mb-3">
+              04 · CONTACTO Y UBICACIÓN
+            </p>
+            <h2 class="text-2xl sm:text-4xl font-bold tracking-[-0.032em] text-obsidian leading-[1.12] mb-4">
+              Espacios Arquitectos Mendoza
+            </h2>
+            <p class="font-mono text-xs uppercase tracking-[0.08em] text-titanium">
+              ESPACIOS | Diseño y Construcción
+            </p>
+          </div>
+
+          <div class="space-y-1.5 text-sm sm:text-[15px] text-titanium leading-relaxed border-t border-black/[0.07] pt-6">
+            <p class="text-obsidian font-medium">Tehuacán, Puebla, México.</p>
+            <p>Diseño arquitectónico, construcción y supervisión de obra.</p>
+            <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-silver pt-1">
+              18°27'41"N 97°23'34"W · ALT. 1,640 M S.N.M.
+            </p>
+          </div>
         </div>
+
+        <!-- Columna 2: Directorio directo clicable -->
+        <div class="md:col-span-6 md:pl-6 lg:pl-12 md:border-l md:border-black/[0.07] flex flex-col justify-center">
+          <dl class="space-y-8">
+
+            <div>
+              <dt class="font-mono text-[10px] uppercase tracking-[0.1em] text-silver mb-2">
+                TELÉFONOS / WHATSAPP
+              </dt>
+              <dd class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-obsidian flex flex-wrap items-center gap-x-4 gap-y-1">
+                <a href="tel:+522381119058" class="hover:text-titanium transition-colors">238 111 9058</a>
+                <span class="text-black/20 font-light select-none" aria-hidden="true">/</span>
+                <a href="tel:+522381025227" class="hover:text-titanium transition-colors">238 102 5227</a>
+              </dd>
+            </div>
+
+            <div>
+              <dt class="font-mono text-[10px] uppercase tracking-[0.1em] text-silver mb-2">
+                CORREO ELECTRÓNICO
+              </dt>
+              <dd class="text-base sm:text-lg font-medium tracking-[-0.01em] text-obsidian">
+                <a href="mailto:espaciosarquitectoos@gmail.com" class="hover:text-titanium transition-colors break-all underline decoration-black/20 underline-offset-4">
+                  espaciosarquitectoos@gmail.com
+                </a>
+              </dd>
+            </div>
+
+            <div>
+              <dt class="font-mono text-[10px] uppercase tracking-[0.1em] text-silver mb-2">
+                INSTAGRAM
+              </dt>
+              <dd class="text-base sm:text-lg font-medium tracking-[-0.01em] text-obsidian">
+                <a
+                  href="https://www.instagram.com/espacios_arquitectos/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover:text-titanium transition-colors underline decoration-black/20 underline-offset-4"
+                >
+                  @espacios_arquitectos
+                </a>
+              </dd>
+            </div>
+
+          </dl>
+        </div>
+
       </div>
-
-      <!-- Columna 2: Datos directos clicables -->
-      <div class="md:col-span-6">
-        <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-slate mb-6">
-          CONTACTO DIRECTO
-        </p>
-
-        <dl class="space-y-6">
-          <div>
-            <dt class="font-mono text-[10px] uppercase tracking-[0.08em] text-slate mb-1.5">
-              TELÉFONOS / WHATSAPP
-            </dt>
-            <dd class="text-base sm:text-lg text-charcoal font-medium tracking-[-0.01em] flex flex-wrap items-center gap-x-4 gap-y-1">
-              <a href="tel:+522381119058" class="hover:underline underline-offset-4">238 111 9058</a>
-              <span class="text-charcoal/25 font-light select-none" aria-hidden="true">/</span>
-              <a href="tel:+522381025227" class="hover:underline underline-offset-4">238 102 5227</a>
-            </dd>
-          </div>
-
-          <div>
-            <dt class="font-mono text-[10px] uppercase tracking-[0.08em] text-slate mb-1.5">
-              CORREO ELECTRÓNICO
-            </dt>
-            <dd class="text-sm sm:text-base text-charcoal">
-              <a href="mailto:espaciosarquitectoos@gmail.com" class="hover:underline underline-offset-4 break-all">
-                espaciosarquitectoos@gmail.com
-              </a>
-            </dd>
-          </div>
-
-          <div>
-            <dt class="font-mono text-[10px] uppercase tracking-[0.08em] text-slate mb-1.5">
-              INSTAGRAM
-            </dt>
-            <dd class="text-sm sm:text-base text-charcoal">
-              <a
-                href="https://www.instagram.com/espacios_arquitectos/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="hover:underline underline-offset-4"
-              >
-                @espacios_arquitectos
-              </a>
-            </dd>
-          </div>
-        </dl>
-      </div>
-
     </div>
 
-    <div class="mt-20 pt-6 border-t border-charcoal/[0.12] flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
+    <div class="mt-10 px-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.09em] text-silver">
       <span>ESPACIOS ARQUITECTOS MENDOZA</span>
       <span>TEHUACÁN, PUEBLA, MÉXICO</span>
     </div>
   </footer>
 
   <!-- =====================================================================
-       ÚNICA BARRA DE ACCIÓN FLOTANTE (Estilo vidrio, backdrop-blur, borde 1px)
+       ÚNICA BARRA DE ACCIÓN FLOTANTE — ESTILO APPLE DYNAMIC GLASS PILL
        ===================================================================== -->
   <div
     role="region"
-    aria-label="Acción principal de contacto"
-    class="fixed bottom-4 sm:bottom-6 inset-x-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 z-50 bg-limestone/80 backdrop-blur-md border border-charcoal/[0.16] shadow-[0_12px_32px_-8px_rgba(28,30,33,0.16)] px-2.5 py-2 sm:pl-5 sm:pr-2.5 sm:py-2 rounded-[2px] flex items-center justify-between sm:justify-center gap-5"
+    aria-label="Agendar visita o cotizar por WhatsApp"
+    class="fixed bottom-5 inset-x-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 z-40 apple-floating-pill rounded-full p-1.5 sm:pl-6 sm:pr-2 sm:py-2 flex items-center justify-between sm:justify-center gap-5 max-w-[440px] mx-auto sm:max-w-none"
   >
-    <span class="hidden sm:inline-block font-mono text-[10px] uppercase tracking-[0.08em] text-slate whitespace-nowrap">
-      ESPACIOS · TEHUACÁN, PUE.
-    </span>
+    <div class="hidden sm:flex flex-col leading-tight">
+      <span class="text-[12px] font-medium text-white tracking-[-0.01em] whitespace-nowrap">
+        Espacios Arquitectos
+      </span>
+      <span class="font-mono text-[9px] uppercase tracking-[0.08em] text-white/60 whitespace-nowrap">
+        TEHUACÁN, PUEBLA
+      </span>
+    </div>
+
     <a
       id="whatsapp-cta"
       href="#"
       target="_blank"
       rel="noopener noreferrer"
-      class="w-full sm:w-auto inline-flex items-center justify-center bg-charcoal text-limestone text-xs sm:text-[13px] font-medium tracking-[0.01em] px-5 py-2.5 rounded-[2px] transition-colors duration-200 hover:bg-[#2C2F33] focus:outline-none focus-visible:ring-1 focus-visible:ring-charcoal whitespace-nowrap"
+      class="w-full sm:w-auto inline-flex items-center justify-center bg-white text-obsidian text-[13px] font-semibold tracking-[-0.01em] px-6 py-2.5 rounded-full transition-all duration-200 hover:bg-alabaster active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white whitespace-nowrap"
     >
       Agendar visita / Cotizar
     </a>
+  </div>
+
+  <!-- =====================================================================
+       VISOR MODAL DE FICHA TÉCNICA (ESTILO APPLE FROSTED SHEET)
+       ===================================================================== -->
+  <div
+    id="project-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-xl opacity-0 transition-opacity duration-300"
+  >
+    <div
+      id="project-modal-panel"
+      class="relative w-full max-w-[980px] bg-white rounded-[26px] overflow-hidden shadow-2xl border border-black/10 transform scale-[0.97] transition-transform duration-300"
+    >
+      <div class="flex items-center justify-between px-6 py-4 border-b border-black/[0.07] bg-alabaster/70">
+        <span id="modal-category" class="font-mono text-[10px] uppercase tracking-[0.1em] text-titanium"></span>
+        <button
+          id="modal-close"
+          type="button"
+          class="font-mono text-[11px] uppercase tracking-[0.08em] text-obsidian bg-black/[0.06] hover:bg-black/[0.12] px-3.5 py-1.5 rounded-full transition-colors focus:outline-none"
+        >
+          Cerrar
+        </button>
+      </div>
+
+      <div class="w-full max-h-[58vh] sm:max-h-[64vh] bg-carbon flex items-center justify-center overflow-hidden">
+        <img id="modal-image" src="" alt="" class="max-h-[58vh] sm:max-h-[64vh] w-auto max-w-full object-contain block" />
+      </div>
+
+      <div class="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h3 id="modal-title" class="text-2xl font-bold tracking-[-0.028em] text-obsidian mb-2"></h3>
+          <p id="modal-desc" class="text-sm sm:text-[15px] text-titanium leading-relaxed max-w-[54ch]"></p>
+        </div>
+        <span id="modal-location" class="font-mono text-[10px] uppercase tracking-[0.09em] text-silver whitespace-nowrap"></span>
+      </div>
+    </div>
   </div>
 
   <script>
     // Variable única con el número principal de WhatsApp del estudio
     const WHATSAPP_NUMBER = "522381119058";
 
-    (function initStudioPage() {
+    (function initAppleStudioExperience() {
+      // 1. Enlace principal de WhatsApp desde WHATSAPP_NUMBER
       const ctaButton = document.getElementById("whatsapp-cta");
       if (ctaButton) {
         const message = encodeURIComponent(
-          "Hola, me interesa agendar una visita de obra o solicitar una cotización con Espacios Arquitectos Mendoza."
+          "Hola, me interesa agendar una visita técnica o solicitar una cotización con Espacios Arquitectos Mendoza."
         );
         ctaButton.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + message;
       }
 
-      // Calibración exacta edge-to-edge para la palabra monumental "ESPACIOS"
+      // 2. Calibración exacta edge-to-edge para la palabra monumental "ESPACIOS"
       const titleEl = document.getElementById("monumental-title");
       const stageEl = titleEl ? titleEl.parentElement : null;
 
@@ -580,6 +886,112 @@
         document.fonts.ready.then(fitMonumentalWord);
       }
       window.addEventListener("resize", fitMonumentalWord, { passive: true });
+
+      // 3. Paralaje sutil estilo Apple en el título estructural del Hero
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!prefersReducedMotion && titleEl) {
+        window.addEventListener(
+          "scroll",
+          function () {
+            const y = window.scrollY;
+            if (y < 900) {
+              titleEl.style.transform = "translate3d(0, " + (y * 0.11).toFixed(1) + "px, 0)";
+            }
+          },
+          { passive: true }
+        );
+      }
+
+      // 4. Coreografía suave de aparición al desplazarse (Apple IntersectionObserver)
+      const revealEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window && !prefersReducedMotion) {
+        const observer = new IntersectionObserver(
+          function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+        );
+        revealEls.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        revealEls.forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      }
+
+      // 5. Visor interactivo de Ficha Técnica para las láminas del Archivo de Obra
+      const modal = document.getElementById("project-modal");
+      const modalPanel = document.getElementById("project-modal-panel");
+      const modalClose = document.getElementById("modal-close");
+      const modalImg = document.getElementById("modal-image");
+      const modalTitle = document.getElementById("modal-title");
+      const modalCat = document.getElementById("modal-category");
+      const modalDesc = document.getElementById("modal-desc");
+      const modalLoc = document.getElementById("modal-location");
+
+      function openProjectModal(card) {
+        if (!modal) return;
+        modalTitle.textContent = card.getAttribute("data-project-title") || "";
+        modalCat.textContent = card.getAttribute("data-project-category") || "";
+        modalDesc.textContent = card.getAttribute("data-project-desc") || "";
+        modalLoc.textContent = card.getAttribute("data-project-location") || "";
+        modalImg.src = card.getAttribute("data-project-img") || "";
+        modalImg.alt = modalTitle.textContent;
+
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        document.body.style.overflow = "hidden";
+
+        requestAnimationFrame(function () {
+          modal.classList.remove("opacity-0");
+          modalPanel.classList.remove("scale-[0.97]");
+          modalPanel.classList.add("scale-100");
+        });
+      }
+
+      function closeProjectModal() {
+        if (!modal || modal.classList.contains("hidden")) return;
+        modal.classList.add("opacity-0");
+        modalPanel.classList.remove("scale-100");
+        modalPanel.classList.add("scale-[0.97]");
+        document.body.style.overflow = "";
+
+        setTimeout(function () {
+          modal.classList.remove("flex");
+          modal.classList.add("hidden");
+          modalImg.src = "";
+        }, 260);
+      }
+
+      document.querySelectorAll("[data-project-title]").forEach(function (card) {
+        card.addEventListener("click", function () {
+          openProjectModal(card);
+        });
+        card.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openProjectModal(card);
+          }
+        });
+      });
+
+      if (modalClose) {
+        modalClose.addEventListener("click", closeProjectModal);
+      }
+      if (modal) {
+        modal.addEventListener("click", function (e) {
+          if (e.target === modal) closeProjectModal();
+        });
+      }
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeProjectModal();
+      });
     })();
   </script>
 </body>
